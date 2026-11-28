@@ -38,7 +38,7 @@ pozostać jedynym praktycznym kanałem serwisowym.
 2. Dopiero po osobnej zgodzie, z Terminala B wydaj dokładnie jeden restart:
 
    ```bash
-   ssh -o BatchMode=yes krzysztof@172.23.254.1 'sudo systemctl reboot'
+   ssh -o BatchMode=yes <user>@172.23.254.1 'sudo systemctl reboot'
    ```
 
 3. Pozostaw Terminal A aktywny do `PASS` albo `TIMEOUT`. Po `PASS` sprawdź na

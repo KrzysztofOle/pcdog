@@ -91,4 +91,5 @@ USB/RNDIS → SSH) do komputera Windows, który utracił internet przez
 konkurencyjny serwer DHCP w sieci lokalnej. Umożliwił zdalną diagnostykę i
 tymczasową naprawę konfiguracji Wi-Fi Windows. Zakres i granice wyniku opisuje
 [raport walidacji](docs/field-validation-2026-11-28-service-access.md);
-szczegóły środowiska są w prywatnym repozytorium dokumentacji wdrożenia.
+szczegóły środowiska i dane dostępowe są w prywatnej dokumentacji wdrożenia,
+poza tym repozytorium.

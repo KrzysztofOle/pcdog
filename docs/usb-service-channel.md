@@ -102,8 +102,8 @@ macOS wyenumerował jedno urządzenie high-speed z jedną konfiguracją i
 RNDIS. Nie była potrzebna ręczna instalacja sterownika.
 
 ECM przeszedł DHCP, ping, SSH oraz HTTP Web UI (200). SSH zwrócił hostname
-`PcDog1`. Default route Maca pozostał przez Wi-Fi (`192.168.7.1`, `en1`), poza
-USB. ZeroTier pozostał `ONLINE` i zapewniał kanał kontrolny przez cały test.
+`PcDog1`. Default route Maca pozostał przez Wi-Fi (router lokalnej sieci, `en1`),
+poza USB. ZeroTier pozostał `ONLINE` i zapewniał kanał kontrolny przez cały test.
 
 ### Rollback i rezultat
 

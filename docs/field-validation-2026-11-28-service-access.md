@@ -4,11 +4,10 @@
 
 Rzeczywisty przypadek użycia PcDog1 jako niezależnego kanału dostępu
 serwisowego do monitorowanego komputera Windows, który utracił dostęp do
-internetu. Szczegóły środowiska (adresacja LAN, nazwy hostów, urządzenia,
-pełny raport incydentu, rollback) są celowo przechowywane w prywatnym
-repozytorium dokumentacji wdrożenia:
-<https://github.com/KrzysztofOle/sotax>
-(`docs/incidents/2026-11-28-internet-outage-rogue-dhcp.md`).
+internetu. Dokument opisuje wyłącznie wnioski istotne dla projektu PcDog.
+Szczegóły środowiska (adresacja, nazwy hostów, konta, urządzenia sieciowe,
+pełny raport incydentu i procedura rollback) są celowo przechowywane w
+prywatnej dokumentacji wdrożenia, poza tym publicznym repozytorium.
 
 ## Wykryty problem (ogólnie)
 
@@ -21,38 +20,51 @@ USB nie dostarcza bramy ani DNS (zgodnie z
 potwierdziła, że ani USB/RNDIS, ani ZeroTier nie przejmowały trasy domyślnej.
 
 Obejście: tymczasowa statyczna konfiguracja IPv4 karty Wi-Fi Windows (brama i
-DNS głównego routera). Przyczyna w sieci lokalnej pozostaje do usunięcia w
-ramach dokumentacji wdrożenia.
+DNS głównego routera). Usunięcie przyczyny w sieci lokalnej pozostaje zadaniem
+otwartym w dokumentacji wdrożenia.
 
 ## Ścieżka dostępu
 
 ```text
-Mac ──ZeroTier──▶ PcDog1 (10.71.23.50) ──USB RNDIS 172.23.254.0/30 + SSH──▶ Windows (172.23.254.2)
+Mac ──ZeroTier──▶ PcDog1 ──USB RNDIS 172.23.254.0/30 + SSH──▶ Windows (172.23.254.2)
 ```
 
-PcDog1 → Windows używa dedykowanego klucza z
-[bootstrapu SSH Windows](windows-ssh-bootstrap.md) w `BatchMode`.
+Mac → PcDog1: `ssh <user>@<pcdog-zerotier-ip>` (zob.
+[dostęp do PcDog1](raspberry-pi-access.md)). PcDog1 → Windows: dedykowany
+klucz z [bootstrapu SSH Windows](windows-ssh-bootstrap.md) w `BatchMode`.
 
-## Potwierdzone funkcjonalności — wynik: PASS
+## Wynik: PASS — w granicach poniżej
+
+### Potwierdzone
 
 | Funkcjonalność | Dowód |
 | --- | --- |
-| Mac → PcDog1 przez ZeroTier | `ssh krzysztof@10.71.23.50 hostname` → `PcDog1` |
+| Mac → PcDog1 przez ZeroTier i SSH | `ssh <user>@<pcdog-zerotier-ip> hostname` → `PcDog1` |
 | PcDog1 → Windows przez USB/RNDIS i SSH | `usb0 172.23.254.1/30`, UDC `configured`, TCP/22 i logowanie kluczem do `172.23.254.2` |
-| Dostęp do Windows mimo braku internetu na Windows | Sesje PowerShell przez USB przy niedziałającym internecie Windows |
-| Zdalna diagnostyka sieci Windows | Adaptery, trasy, metryki, DHCP, DNS, proxy, zapora, dzienniki, testy TCP/HTTPS |
-| Zdalna zmiana konfiguracji Wi-Fi Windows | Adres, brama i DNS ustawione przez SSH na kanale USB |
-| Zachowanie kanału USB podczas naprawy | Sesje SSH przez USB działały przed, w trakcie i po zmianie Wi-Fi |
-| Odzyskanie dostępu przez ZeroTier na Windows | Po naprawie klient ZeroTier Windows `ONLINE`; Mac → Windows po ZeroTier TCP/22 OK |
-| Kontrolowany rollback niezależny od sesji SSH | Jednorazowe zadanie Harmonogramu zadań Windows jako `SYSTEM`, uzbrojone przed zmianą i anulowane po weryfikacji |
+| Diagnostyka Windows przy niedziałającym internecie Windows | Sesje PowerShell przez USB: adaptery, trasy, metryki, DHCP, DNS, proxy, zapora, dzienniki, testy TCP/HTTPS |
+| Przywrócenie internetu na Windows | Zmiana adresu, bramy i DNS karty Wi-Fi przez SSH na kanale USB; po zmianie TCP do adresów zewnętrznych, DNS i HTTPS — OK w kilku powtórzeniach |
+| Zachowanie kanału serwisowego podczas zmiany | Sesje SSH przez USB działały przed, w trakcie i po zmianie Wi-Fi |
+| ZeroTier `ONLINE` na Windows po naprawie | `zerotier-one -q info` → `ONLINE`, sieć `OK` |
+| Dostępność TCP/22 Windows przez ZeroTier po naprawie | Połączenie TCP z Maca i z PcDog1 na adres ZeroTier Windows, port 22 |
+| Przygotowanie, uzbrojenie i anulowanie rollbacku | Jednorazowe zadanie Harmonogramu zadań Windows jako `SYSTEM`: zarejestrowane przed zmianą (stan `Ready`), anulowane po weryfikacji |
 
-## Granice wyniku
+### Niepotwierdzone
+
+| Element | Stan |
+| --- | --- |
+| Pełna sesja SSH Mac → Windows bezpośrednio przez ZeroTier | Nie testowano — sprawdzono wyłącznie połączenie TCP/22 |
+| Rzeczywiste wykonanie automatycznego rollbacku | Nie wykonano — zadanie anulowano przed uruchomieniem |
+| Stan klienta ZeroTier Windows przed naprawą | Nie odczytano; niedostępność przed naprawą jest wnioskiem z braku internetu |
+| Rzeczywisty wydruk i skanowanie | Nie testowano — sprawdzono tylko dostępność portów urządzenia |
+| `scripts/windows-network-recovery.py` podczas incydentu | Nie uruchamiano |
+
+### Granice wyniku
 
 - Wynik dotyczy wyłącznie ścieżki ZeroTier → PcDog1 → USB/RNDIS → SSH i
   wykonanych przez nią operacji administracyjnych. **Nie** obejmuje GPIO,
   POWER, RESET, monitorowania LED, Web UI, `pcdog` CLI ani
-  `scripts/windows-network-recovery.py` (nieużywane w tym przypadku).
-- Diagnostykę, zmianę konfiguracji Windows i rollback wykonał ręcznie agent
+  `scripts/windows-network-recovery.py`.
+- Diagnostykę, zmianę konfiguracji Windows i rollback przygotował ręcznie agent
   Codex poleceniami PowerShell przez SSH. **Rollback przez zadanie `SYSTEM`
   na Windows jest procedurą administracyjną, nie funkcją runtime PcDog.**
 
