@@ -83,3 +83,12 @@ kontrolowanego live testu są w [dokumentacji Windows network recovery](docs/win
 Jednorazowy, ręczny bootstrap dedykowanego klucza bez hasła w repozytorium opisuje
 [instrukcja bootstrapu SSH Windows](docs/windows-ssh-bootstrap.md). Po jego powodzeniu
 recovery używa tego klucza w `BatchMode`, bez fallbacku do hasła.
+
+## Walidacja kanału serwisowego w terenie
+
+2026-11-28 PcDog1 posłużył jako niezależny kanał dostępu (ZeroTier → PcDog1 →
+USB/RNDIS → SSH) do komputera Windows, który utracił internet przez
+konkurencyjny serwer DHCP w sieci lokalnej. Umożliwił zdalną diagnostykę i
+tymczasową naprawę konfiguracji Wi-Fi Windows. Zakres i granice wyniku opisuje
+[raport walidacji](docs/field-validation-2026-11-28-service-access.md);
+szczegóły środowiska są w prywatnym repozytorium dokumentacji wdrożenia.

@@ -52,4 +52,12 @@ To jest procedura dla Human Authority — nie jest wykonywana automatycznie:
 4. Uruchom `--recover` z domyślnym oknem 60 s; obserwuj JSON i tę sesję USB.
 5. Wynik `RECOVERED` wymaga `HEALTHY`; przy `RECOVERY_TIMEOUT` lub `SERVICE_INTERFACE_PROTECTED` nie wykonuj dodatkowych resetów — zachowaj wynik do diagnozy.
 
+## Ograniczenie Level 1 — błędna brama z DHCP
+
+Restart adaptera nie usuwa awarii, w której serwer DHCP w sieci lokalnej podaje
+błędną bramę lub DNS: po restarcie Windows może otrzymać tę samą konfigurację.
+Taki przypadek wystąpił w terenie 2026-11-28 (narzędzie nie było wtedy
+uruchamiane; wniosek, nie test) — zob.
+[raport walidacji kanału serwisowego](field-validation-2026-11-28-service-access.md).
+
 Przyszły watchdog może użyć tych samych statusów i czystej polityki, ale nie jest implementowany w V1.

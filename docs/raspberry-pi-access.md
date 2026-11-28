@@ -9,6 +9,11 @@
 
 Adres IP może się zmienić, dlatego przed użyciem należy w razie potrzeby potwierdzić go w sieci lokalnej.
 
+Adres `192.168.7.162` dotyczy wcześniejszej sieci roboczej. 2026-11-28 PcDog1
+pracował w lokalizacji wdrożenia z innym, dynamicznym adresem LAN; sprawdzonym
+kanałem był ZeroTier `ssh krzysztof@10.71.23.50` (zob.
+[raport walidacji](field-validation-2026-11-28-service-access.md)).
+
 ## Połączenie SSH
 
 Standardowe polecenie:
