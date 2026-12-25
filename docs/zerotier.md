@@ -36,3 +36,20 @@ Aby nie używać ZeroTier, nie twórz `zerotier.conf`; usługa pozostanie dostę
 ## Bieżące urządzenie w ZeroTier Central
 
 Stan potwierdzony 2026-12-25: urządzenie PcDog1 ma w ZeroTier Central nazwę wyświetlaną **PcDog SOTAX**. Jest autoryzowanym członkiem prywatnej sieci LAB; lokalne `zerotier-cli listnetworks` zwróciło dla niej status `OK`. Nazwa **PcDog SOTAX** jest etykietą urządzenia w ZeroTier Central i nie oznacza zmiany systemowego hostname. Szczegóły identyfikacyjne sieci i adresację pozostawia się poza repozytorium.
+
+
+## Alias SSH na macOS
+
+Stan potwierdzony 2026-12-25 po migracji PcDog do LAB:
+
+- Alias w `~/.ssh/config`: `pcdog`.
+- `HostName 10.125.71.205` (adres PcDog SOTAX w LAB).
+- `User krzysztof`.
+- Klucz: `~/.ssh/id_ed25519`.
+- `IdentitiesOnly yes`.
+
+Łączenie z Maca: `ssh pcdog`.
+
+Weryfikacja rzeczywista: logowanie zakończone sukcesem; `SSH_CONNECTION` zwróciło źródło `10.125.71.117` i cel `10.125.71.205:22`. Na PcDog `zerotier-cli listnetworks` pokazało wyłącznie sieć LAB ze statusem `OK`. Alias zastępuje wcześniejszy adres `10.71.23.50` ze starej sieci `sotax_old`.
+
+Zmiana dotyczy lokalnego pliku SSH na Macu; dokumentacja opisuje konfigurację, ale nie zawiera prywatnego klucza ani kopii pliku konfiguracyjnego.
