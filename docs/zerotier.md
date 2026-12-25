@@ -53,3 +53,21 @@ Stan potwierdzony 2026-12-25 po migracji PcDog do LAB:
 Weryfikacja rzeczywista: logowanie zakończone sukcesem; `SSH_CONNECTION` zwróciło źródło `10.125.71.117` i cel `10.125.71.205:22`. Na PcDog `zerotier-cli listnetworks` pokazało wyłącznie sieć LAB ze statusem `OK`. Alias zastępuje wcześniejszy adres `10.71.23.50` ze starej sieci `sotax_old`.
 
 Zmiana dotyczy lokalnego pliku SSH na Macu; dokumentacja opisuje konfigurację, ale nie zawiera prywatnego klucza ani kopii pliku konfiguracyjnego.
+
+
+## Dodatkowa sieć SOTAX-SECURE — stan Maca
+
+Zrzut ekranu z ZeroTier Central z 2026-12-25 dokumentuje osobną sieć **SOTAX-SECURE** w organizacji SOTAX (ścieżka: Infrastructure → SOTAX-SECURE → Member Devices). Nie należy utożsamiać jej z siecią LAB używaną przez PcDog.
+
+Stan widoczny na zrzucie:
+- Liczba urządzeń: **1**; liczba autoryzowanych urządzeń: **1**.
+- Jedyny członek: nazwa **Mac**, Device ID `d84ed57137`.
+- Status: **Authorized**.
+- Adres ZeroTier: `10.195.225.10`.
+- Wersja klienta: `v1.16.0`, platforma macOS.
+- Ostatnia aktywność: „a few seconds ago” w chwili wykonania zrzutu.
+- Panel nie pokazywał odrzuconych urządzeń (przełącznik „Show 0 Rejected Devices”).
+
+Na górze panelu widoczny był baner informujący o incydencie bezpieczeństwa z 21 grudnia 2026 r. Jest to obserwacja interfejsu w chwili wykonania zrzutu, a nie samodzielna diagnoza wpływu incydentu na tę sieć.
+
+**Granice dokumentacji:** Network ID oraz publiczny adres IP/port widoczne na zrzucie celowo nie są kopiowane do repozytorium. Zrzut potwierdza członkostwo i autoryzację urządzenia Mac w SOTAX-SECURE; nie potwierdza łączności SSH ani członkostwa Maca w sieci LAB.
