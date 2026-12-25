@@ -55,19 +55,32 @@ Weryfikacja rzeczywista: logowanie zakończone sukcesem; `SSH_CONNECTION` zwróc
 Zmiana dotyczy lokalnego pliku SSH na Macu; dokumentacja opisuje konfigurację, ale nie zawiera prywatnego klucza ani kopii pliku konfiguracyjnego.
 
 
-## Dodatkowa sieć SOTAX-SECURE — stan Maca
+## Sieć SOTAX-SECURE — migracja adresacji Maca (stan 2026-12-25)
 
-Zrzut ekranu z ZeroTier Central z 2026-12-25 dokumentuje osobną sieć **SOTAX-SECURE** w organizacji SOTAX (ścieżka: Infrastructure → SOTAX-SECURE → Member Devices). Nie należy utożsamiać jej z siecią LAB używaną przez PcDog.
+Zrzuty ZeroTier Central z 2026-12-25 dokumentują sieć **SOTAX-SECURE** w organizacji **SOTAX** (Infrastructure → SOTAX-SECURE). Jest to sieć przeznaczona dla komputerów związanych z rozwojem aplikacji KSeF. Nie należy utożsamiać jej z siecią LAB używaną przez PcDog ani ze starą siecią `sotax_old`.
 
-Stan widoczny na zrzucie:
-- Liczba urządzeń: **1**; liczba autoryzowanych urządzeń: **1**.
-- Jedyny członek: nazwa **Mac**, Device ID `d84ed57137`.
+### Konfiguracja sieci
+
+- IPv4 subnet: `10.71.23.0/24`.
+- Automatyczny zakres przydziału nowych adresów: `10.71.23.150–10.71.23.199`.
+- Automatyczne przydzielanie IPv4 jest włączone.
+- Network ID i publiczny adres IP/port celowo pominięto w repozytorium.
+
+### Mac — stan po uporządkowaniu adresów
+
+- Device ID: `d84ed57137`.
+- Nazwa w ZeroTier Central: **Mac**.
 - Status: **Authorized**.
-- Adres ZeroTier: `10.195.225.10`.
-- Wersja klienta: `v1.16.0`, platforma macOS.
-- Ostatnia aktywność: „a few seconds ago” w chwili wykonania zrzutu.
-- Panel nie pokazywał odrzuconych urządzeń (przełącznik „Show 0 Rejected Devices”).
+- Docelowy adres ZeroTier: `10.71.23.10`.
+- Wersja klienta: `v1.16.0`, macOS.
+- Ostatni zrzut pokazuje **jeden adres**: `10.71.23.10`.
+- Dodatkowy adres tymczasowy `10.71.23.160`, wcześniej przypisany równolegle w tej sieci podczas przejścia, został usunięty.
+- Liczba urządzeń w sieci: **1**; liczba autoryzowanych: **1**.
 
-Na górze panelu widoczny był baner informujący o incydencie bezpieczeństwa z 21 grudnia 2026 r. Jest to obserwacja interfejsu w chwili wykonania zrzutu, a nie samodzielna diagnoza wpływu incydentu na tę sieć.
+Adres `10.71.23.10` został przeniesiony z puli dynamicznej do ręcznego przypisania urządzeniu Mac. Zakres automatyczny `.150–.199` pozostaje odrębny, więc nie obejmuje adresu statycznego `.10`.
 
-**Granice dokumentacji:** Network ID oraz publiczny adres IP/port widoczne na zrzucie celowo nie są kopiowane do repozytorium. Zrzut potwierdza członkostwo i autoryzację urządzenia Mac w SOTAX-SECURE; nie potwierdza łączności SSH ani członkostwa Maca w sieci LAB.
+### Ważne — przejście nie jest jeszcze zakończone
+
+Na dzień 2026-12-25 aktywne prace w VS Code nadal korzystają ze starej sieci `sotax_old`. Nie odłączać Maca ani pozostałych używanych urządzeń od `sotax_old` i nie usuwać starej sieci, dopóki te prace nie zostaną zakończone i łączność w SOTAX-SECURE nie zostanie osobno sprawdzona. Obecny wpis opisuje stan konfiguracji i adresacji, a nie zakończoną migrację wszystkich hostów.
+
+Na panelu widoczny był baner informujący o incydencie bezpieczeństwa z 21 grudnia 2026 r.; odnotowuje się go wyłącznie jako stan interfejsu w chwili wykonania zrzutu, bez wnioskowania o wpływie na sieć.
