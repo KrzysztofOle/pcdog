@@ -31,3 +31,8 @@ Pełny, wyłącznie odczytowy raport (wersja, systemd, Node ID, CLI, członkostw
 Network ID jest celowo ukryty w raporcie, ponieważ PcDog traktuje go jako konfigurację deploymentu. Można też użyć `systemctl is-enabled zerotier-one`, `systemctl is-active zerotier-one`, `zerotier-cli status` oraz `zerotier-cli listnetworks`.
 
 Aby nie używać ZeroTier, nie twórz `zerotier.conf`; usługa pozostanie dostępna, ale PcDog nie wykona join. Wyłączenie usługi jest świadomą decyzją operatora: `sudo systemctl disable --now zerotier-one`.
+
+
+## Bieżące urządzenie w ZeroTier Central
+
+Stan potwierdzony 2026-12-25: urządzenie PcDog1 ma w ZeroTier Central nazwę wyświetlaną **PcDog SOTAX**. Jest autoryzowanym członkiem prywatnej sieci LAB; lokalne `zerotier-cli listnetworks` zwróciło dla niej status `OK`. Nazwa **PcDog SOTAX** jest etykietą urządzenia w ZeroTier Central i nie oznacza zmiany systemowego hostname. Szczegóły identyfikacyjne sieci i adresację pozostawia się poza repozytorium.
